@@ -14,7 +14,7 @@ export const isPh = (v: unknown): v is Placeholder =>
   typeof v === "object" && v !== null && "placeholder" in v;
 
 export const images = {
-  hero: u("1589829545856-d10d557cf95f", 2000),
+  hero: u("1507842217343-583bb7270b66", 2000),
   figBooks: u("1521587760476-6c12a4b040da", 400),
   secretarial: u("1450101499163-c8848c66ca85", 900),
   outsourced: u("1484788984921-03950022c9ef", 900),
@@ -57,7 +57,7 @@ export const contact = {
   email: "advrajaul@outlook.com",
   addressLines: ["Green City Regency, 2nd Floor", "26-27 Kakrail", "Dhaka-1000, Bangladesh"],
   map: "https://maps.google.com/?q=Green+City+Regency+Kakrail+Dhaka",
-  hours: ph("Office hours (days and times)"),
+  hours: ["Sunday–Thursday, 10:00 AM–6:00 PM", "Friday: Closed", "Saturday: By appointment"],
 };
 
 /** WhatsApp click-to-chat link with a prefilled message. */
@@ -72,6 +72,9 @@ export const mailLink = (subject?: string) =>
 export const firm = {
   name: "Rajaul & Lawyers",
   descriptor: "Advocates & Tax Consultants",
+  /** Hero tagline (recommended in the content pack). */
+  heroTagline: "Clarity in Law. Confidence in Action.",
+  /** Closing tagline. */
   tagline: "Your Legal Partner for Every Step",
   intro:
     "RAJAUL & LAWYERS is a leading provider of professional services in Bangladesh split into three core competencies.",
@@ -82,27 +85,25 @@ export const firm = {
   quote: "We are renowned for our commitment to excellence — a commitment our clients recognize and value.",
   reputation:
     "We have a reputation for providing exceptional legal services, and for our ability to find innovative solutions to the most complex of legal problems.",
-  founded: ph("Year the firm was established"),
-  history: ph("A short history of the firm — how and when it started, and key milestones"),
+  founded: "2016",
+  history: [
+    { year: "2016", text: "Founded by two young advocates with a vision of making legal services more accessible to individuals and businesses." },
+    { year: "2018", text: "Expanded practice to include corporate advisory and commercial dispute resolution." },
+    { year: "2020", text: "Introduced remote consultations and digital case-management systems." },
+    { year: "2022", text: "Established a dedicated Taxation and Corporate Compliance division." },
+    { year: "2024", text: "Expanded the team of legal professionals and introduced specialized client advisory services." },
+    { year: "2026", text: "Strengthened digital presence and expanded multidisciplinary legal services." },
+  ],
 };
 
-/** "Why clients choose us" — drawn from the vision / mission copy above. */
+/** "Our Standards" (About page). */
 export const values = [
-  {
-    n: "01",
-    title: "Prompt turn-around",
-    body: "We address each client’s needs soundly and promptly, so decisions are made on time and with the facts.",
-  },
-  {
-    n: "02",
-    title: "Practical solutions",
-    body: "Advice that works in practice — for businesses, institutions and individuals alike.",
-  },
-  {
-    n: "03",
-    title: "Commitment to excellence",
-    body: "Innovative answers to the most complex of legal problems, with a standard our clients recognize and value.",
-  },
+  { n: "01", title: "Integrity", body: "We believe trust is earned through honesty, transparency, and ethical legal practice." },
+  { n: "02", title: "Precision", body: "Every legal matter deserves careful research, thoughtful analysis, and attention to detail." },
+  { n: "03", title: "Commitment", body: "We approach every client’s matter with dedication, responsibility, and professionalism." },
+  { n: "04", title: "Confidentiality", body: "We respect the sensitive nature of legal matters and prioritize the confidentiality of our clients." },
+  { n: "05", title: "Practicality", body: "We focus on providing clear advice and practical legal solutions rather than unnecessary complexity." },
+  { n: "06", title: "Accountability", body: "We take responsibility for our work and maintain clear communication throughout the legal process." },
 ];
 
 /* ── Practice areas ─────────────────────────────────────── */
@@ -110,60 +111,142 @@ export const values = [
 export type PracticeArea = {
   slug: string;
   title: string;
-  /** One-line summary (featured areas only, so far). */
-  summary?: string;
+  /** One-line summary (cards, page lead). */
+  summary: string;
+  /** Full description (practice page). */
+  description: string;
+  services: string[];
+  /** Shown on the landing page. */
   featured?: boolean;
 };
 
 export const practiceAreas: PracticeArea[] = [
   {
     slug: "corporate-commercial",
-    title: "Corporate and Commercial Law",
-    summary:
-      "From incorporation and compliance to mergers, acquisitions and the contracts that keep a business moving.",
+    title: "Corporate & Commercial Law",
+    summary: "Strategic legal solutions for businesses, from formation and governance to commercial transactions and growth.",
+    description:
+      "We advise businesses across every stage of their commercial journey. From establishing a legal entity to structuring complex transactions, our team helps clients navigate regulatory requirements, commercial relationships, corporate governance, and business risks.",
+    services: ["Company incorporation", "Corporate restructuring", "Shareholder agreements", "Commercial contracts", "Corporate governance", "Mergers and acquisitions", "Business legal advisory", "Due diligence"],
     featured: true,
   },
   {
-    slug: "property-conveyancing",
-    title: "Property and Conveyancing Law",
-    summary:
-      "Acquisition, development, transfer and registration of property — and litigation when matters are disputed.",
+    slug: "banking-finance",
+    title: "Banking & Financial Law",
+    summary: "Legal guidance for financial transactions, banking relationships, lending, and regulatory compliance.",
+    description:
+      "We provide legal assistance to individuals, businesses, lenders, and financial institutions concerning financial transactions and banking regulations. Our services focus on protecting financial interests and ensuring legally sound arrangements.",
+    services: ["Loan documentation", "Banking disputes", "Financial recovery", "Security documentation", "Mortgage documentation", "Debt restructuring", "Financial regulatory compliance"],
     featured: true,
   },
   {
-    slug: "taxation-audit",
-    title: "Taxation and Audit Law",
-    summary:
-      "Income tax, VAT, customs and corporate tax — and representation before the Tax Tribunal and High Court.",
-    featured: true,
-  },
-  { slug: "banking-finance", title: "Banking and Finance Law" },
-  { slug: "civil-litigation", title: "Civil Litigation" },
-  {
-    slug: "constitutional-administrative",
-    title: "Constitutional and Administrative Law",
-    summary: "Writ petitions and judicial review before the High Court Division against unlawful state action.",
+    slug: "taxation-vat",
+    title: "Taxation & VAT",
+    summary: "Practical tax advisory, compliance, representation, and dispute-resolution services.",
+    description:
+      "Our tax practice assists individuals and businesses with taxation matters, VAT compliance, tax planning, assessment proceedings, and disputes with revenue authorities. We focus on helping clients understand their obligations and make informed financial decisions.",
+    services: ["Income tax advisory", "Tax returns", "VAT registration", "VAT compliance", "Tax audits", "Tax assessment disputes", "Tax appeals", "Tax planning"],
     featured: true,
   },
   {
-    slug: "contracts",
-    title: "Contracts Law",
-    summary: "Drafting, vetting and negotiating agreements — and enforcing them when the other side does not perform.",
+    slug: "land-property",
+    title: "Land & Property Law",
+    summary: "Legal support for property transactions, ownership verification, land disputes, and development.",
+    description:
+      "We assist clients in navigating property-related legal matters, from verifying ownership and conducting due diligence to drafting transaction documents and resolving land disputes.",
+    services: ["Property due diligence", "Title verification", "Land registration", "Property transfer", "Sale and purchase agreements", "Land disputes", "Mutation assistance", "Real estate development agreements"],
     featured: true,
   },
-  { slug: "criminal", title: "Criminal Law" },
-  { slug: "family", title: "Family Law" },
   {
-    slug: "labour-employment",
-    title: "Labour and Employment Law",
-    summary: "Service rules, employment contracts, disputes and representation before the Labour Court.",
+    slug: "litigation-disputes",
+    title: "Litigation & Dispute Resolution",
+    summary: "Representation and strategic legal assistance in civil, commercial, and other disputes.",
+    description:
+      "We represent clients in legal disputes and proceedings while pursuing practical, strategic solutions. Our approach combines thorough preparation, legal analysis, negotiation, and courtroom advocacy.",
+    services: ["Civil litigation", "Commercial litigation", "Contractual disputes", "Recovery suits", "Injunctions", "Legal notices", "Alternative dispute resolution", "Appeals"],
     featured: true,
   },
-  { slug: "intellectual-property", title: "Intellectual Property Law" },
-  { slug: "entertainment", title: "Entertainment Law" },
-  { slug: "adr", title: "Alternative Dispute Resolution" },
-  { slug: "consultancy", title: "Consultancy on Matters of Law" },
-  { slug: "company-secretarial", title: "Company Secretarial Services" },
+  {
+    slug: "constitutional",
+    title: "Constitutional Law",
+    summary: "Legal representation concerning constitutional rights, public law, and administrative actions.",
+    description:
+      "Our constitutional practice addresses matters involving fundamental rights, government decisions, administrative actions, and constitutional remedies. We assist clients in navigating complex public-law issues.",
+    services: ["Writ petitions", "Judicial review", "Fundamental rights litigation", "Administrative law disputes", "Constitutional interpretation", "Public authority disputes"],
+  },
+  {
+    slug: "criminal",
+    title: "Criminal Law",
+    summary: "Defense, representation, and legal assistance throughout criminal proceedings.",
+    description:
+      "We provide legal assistance to individuals involved in criminal investigations and proceedings. Our services cover case preparation, procedural guidance, representation, and defense strategy.",
+    services: ["Criminal defense", "Bail applications", "Criminal appeals", "Investigation-related legal assistance", "Fraud and financial crime defense", "Criminal complaints", "Trial representation"],
+  },
+  {
+    slug: "family",
+    title: "Family Law",
+    summary: "Sensitive and practical legal assistance for family relationships and personal matters.",
+    description:
+      "We handle family-related legal matters with discretion, empathy, and a focus on protecting our clients’ legal interests. Our services include representation, negotiation, and assistance with family-related documentation.",
+    services: ["Divorce proceedings", "Marriage-related legal matters", "Maintenance claims", "Child custody", "Guardianship", "Family settlements", "Matrimonial disputes"],
+    featured: true,
+  },
+  {
+    slug: "employment-labour",
+    title: "Employment & Labour Law",
+    summary: "Legal advisory services for employers and employees concerning workplace rights and obligations.",
+    description:
+      "We assist organizations and individuals with employment relationships, workplace disputes, compliance, and employment documentation. Our goal is to help clients establish fair, legally compliant, and sustainable workplace practices.",
+    services: ["Employment contracts", "HR legal compliance", "Labour disputes", "Employee termination", "Workplace policies", "Compensation disputes", "Labour litigation"],
+  },
+  {
+    slug: "intellectual-property",
+    title: "Intellectual Property Law",
+    summary: "Protection and enforcement of creative works, brands, inventions, and intellectual assets.",
+    description:
+      "We help individuals and businesses protect their intellectual property and commercial identity. Our services cover registration, licensing, enforcement, and disputes involving intellectual property rights.",
+    services: ["Trademark registration", "Copyright protection", "Patent-related assistance", "IP licensing", "Trademark disputes", "Brand protection", "Intellectual property agreements"],
+  },
+  {
+    slug: "immigration",
+    title: "Immigration Law",
+    summary: "Legal guidance concerning visas, immigration applications, documentation, and related disputes.",
+    description:
+      "Our immigration practice assists individuals and businesses with immigration-related legal processes, documentation, and advisory services. We help clients understand applicable requirements and navigate procedural complexities.",
+    services: ["Visa advisory", "Work permits", "Immigration documentation", "Residency matters", "Immigration appeals", "Business immigration assistance"],
+  },
+  {
+    slug: "international-trade",
+    title: "International Trade Law",
+    summary: "Legal support for cross-border transactions, trade regulations, and international commercial relationships.",
+    description:
+      "We advise businesses engaged in international commerce on legal obligations, commercial agreements, trade-related regulatory matters, and cross-border disputes.",
+    services: ["Import-export contracts", "International commercial agreements", "Trade compliance", "Customs-related legal matters", "Cross-border dispute resolution", "International business advisory"],
+  },
+  {
+    slug: "insurance",
+    title: "Insurance Law",
+    summary: "Legal assistance with insurance claims, policy interpretation, disputes, and liability matters.",
+    description:
+      "We assist individuals and businesses with insurance-related legal matters, including policy disputes, claims, liability issues, and negotiation with insurers.",
+    services: ["Insurance claim disputes", "Policy interpretation", "Insurance recovery", "Liability claims", "Settlement negotiations", "Insurance litigation"],
+  },
+  {
+    slug: "arbitration-mediation",
+    title: "Arbitration & Mediation",
+    summary: "Alternative dispute-resolution services designed to resolve conflicts efficiently and professionally.",
+    description:
+      "We assist clients in resolving disputes outside traditional litigation through negotiation, mediation, and arbitration. Our approach emphasizes practical outcomes, confidentiality, and efficient resolution.",
+    services: ["Arbitration proceedings", "Mediation", "Settlement negotiation", "Arbitration agreements", "Dispute-resolution strategy", "Enforcement of arbitral awards"],
+  },
+  {
+    slug: "cyber-technology",
+    title: "Cyber & Technology Law",
+    summary: "Legal assistance involving digital businesses, technology contracts, privacy, and cyber-related disputes.",
+    description:
+      "We advise businesses and individuals on emerging legal challenges associated with technology, digital transactions, online services, and information management.",
+    services: ["Technology contracts", "Data protection advisory", "Digital business legal support", "E-commerce compliance", "Cybercrime-related legal assistance", "Software licensing", "Online intellectual property disputes"],
+  },
 ];
 
 /** Two-digit number from the area's position in the list ("01" … "15"). */
@@ -174,7 +257,7 @@ export const areaHref = (slug: string) => `${routes.practice}#${slug}`;
 
 export const featuredAreas = practiceAreas
   .filter((a) => a.featured)
-  .map((a) => ({ ...a, n: areaNumber(a.slug), body: a.summary! }));
+  .map((a) => ({ ...a, n: areaNumber(a.slug), body: a.summary }));
 
 /* ── Competencies / process ─────────────────────────────── */
 
@@ -197,11 +280,11 @@ export const competencies = [
 ];
 
 export const steps = [
-  { n: "01", title: "Consult", body: "Tell us about your matter — at our chambers in Kakrail, by phone or on WhatsApp.", icon: "chat" },
-  { n: "02", title: "Evaluate", body: "Each case is evaluated on its own merit, with a realistic view of the outcome from the start.", icon: "scale" },
-  { n: "03", title: "Investigate", body: "Due diligence and investigation to locate the evidence and facts your matter needs.", icon: "search" },
-  { n: "04", title: "Advise", body: "Practical advice with prompt turn-around time, so you can make informed decisions.", icon: "bulb" },
-  { n: "05", title: "Resolve", body: "Representation in court and tribunal — or arbitration and mediation to avoid lengthy battles.", icon: "gavel" },
+  { n: "01", title: "Understand", body: "We begin by listening carefully to your concerns, objectives, and circumstances.", icon: "chat" },
+  { n: "02", title: "Assess", body: "Our team evaluates the legal position, relevant facts, risks, and available options.", icon: "search" },
+  { n: "03", title: "Strategize", body: "We develop a practical legal strategy tailored to your matter and objectives.", icon: "bulb" },
+  { n: "04", title: "Act", body: "We execute the strategy through advisory, negotiation, documentation, or representation.", icon: "gavel" },
+  { n: "05", title: "Support", body: "We maintain communication and provide guidance as your matter progresses.", icon: "scale" },
 ] as const;
 
 /* ── Team ───────────────────────────────────────────────── */
@@ -257,31 +340,83 @@ export const founderBio = ph("Founder biography — career, courts of practice, 
 export const stats = [
   { n: String(practiceAreas.length).padStart(2, "0"), label: "Practice Areas" },
   { n: String(TEAM_SIZE).padStart(2, "0"), label: "Advocates & Advisers" },
-  { n: "06", label: "Advocates at the Bar" },
+  { n: "07", label: "Advocates at the Bar" },
   { n: String(competencies.length).padStart(2, "0"), label: "Core Competencies" },
 ];
 
 /* ── Careers ────────────────────────────────────────────── */
+
+export const careersIntro =
+  "We welcome motivated legal professionals, researchers and law students who want meaningful work, mentorship and a collaborative, multidisciplinary team.";
 
 export type Opening = {
   role: string;
   type: string;
   experience: string;
   summary: string;
+  duties?: string[];
 };
 
-/** Empty until the firm confirms openings — the Careers page shows an empty state. */
-export const openings: Opening[] = [];
+export const openings: Opening[] = [
+  {
+    role: "Associate Advocate",
+    type: "Full-Time",
+    experience: "2–4 years",
+    summary:
+      "We are seeking a motivated legal professional with experience in litigation, legal research, drafting, and client communication. The successful candidate will work alongside senior advocates and contribute to ongoing legal matters.",
+    duties: ["Conduct legal research", "Draft legal documents", "Assist in litigation", "Prepare case files", "Communicate with clients", "Attend court proceedings"],
+  },
+  {
+    role: "Legal Research Associate",
+    type: "Full-Time",
+    experience: "1–3 years",
+    summary:
+      "The position involves legal research, case analysis, preparation of legal memoranda, and assisting the team with documentation and case preparation.",
+  },
+  {
+    role: "Legal Intern",
+    type: "Part-Time",
+    experience: "Fresh graduates or final-year law students",
+    summary:
+      "An opportunity for aspiring legal professionals to gain practical exposure to legal research, drafting, case preparation, and law-firm operations.",
+  },
+];
 
 export const careerPerks = [
-  { n: "01", title: ph("Why join — point 1"), body: ph("e.g. mentorship, court exposure, training") },
-  { n: "02", title: ph("Why join — point 2"), body: ph("e.g. range of practice areas") },
-  { n: "03", title: ph("Why join — point 3"), body: ph("e.g. culture, growth path") },
+  { n: "01", title: "Meaningful Work", body: "Work on real legal challenges with experienced professionals." },
+  { n: "02", title: "Professional Growth", body: "Develop legal skills through mentorship, research, and practical experience." },
+  { n: "03", title: "Collaborative Environment", body: "Work alongside a multidisciplinary team committed to professional excellence." },
 ];
 
 export const hiringSteps = [
-  { n: "01", title: "Apply", body: "Send your CV and a short cover note by email or WhatsApp.", icon: "chat" },
-  { n: "02", title: "Review", body: "We review every application against current and upcoming needs.", icon: "search" },
-  { n: "03", title: "Interview", body: "Shortlisted candidates meet the team at our chambers in Kakrail.", icon: "scale" },
-  { n: "04", title: "Offer", body: "Successful candidates receive an offer and a start date.", icon: "bulb" },
+  { n: "01", title: "Application", body: "Submit your CV and cover letter.", icon: "chat" },
+  { n: "02", title: "Review", body: "Applications are screened based on qualifications and experience.", icon: "search" },
+  { n: "03", title: "Interview", body: "Shortlisted candidates are invited for an interview.", icon: "scale" },
+  { n: "04", title: "Assessment", body: "Candidates may be asked to complete a legal research or drafting exercise.", icon: "gavel" },
+  { n: "05", title: "Offer", body: "Selected candidates receive an employment offer.", icon: "bulb" },
 ] as const;
+
+/* ── FAQ ────────────────────────────────────────────────── */
+
+export const faqs = [
+  {
+    q: "How do I schedule a consultation?",
+    a: "You may contact our office by phone, email, or WhatsApp.",
+  },
+  {
+    q: "Do you offer online consultations?",
+    a: "Yes. Online consultations may be arranged for clients who are unable to visit our office.",
+  },
+  {
+    q: "How much does a consultation cost?",
+    a: "Fees depend on the nature and complexity of the legal matter. Our team will communicate applicable fees before proceeding.",
+  },
+  {
+    q: "Do you handle corporate and individual matters?",
+    a: "Yes. Our practice serves both corporate clients and individuals across a range of legal matters.",
+  },
+  {
+    q: "Can I send documents before my consultation?",
+    a: "Yes. Relevant documents may be shared securely before the consultation to help our team understand your matter.",
+  },
+];

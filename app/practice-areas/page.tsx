@@ -7,7 +7,7 @@ import { areaNumber, practiceAreas, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Practice Areas",
-  description: `${practiceAreas.length} areas of practice — corporate, property, taxation, litigation, family law and more.`,
+  description: `${practiceAreas.length} areas of practice — corporate, banking, taxation, property, litigation, family law and more.`,
 };
 
 export default function PracticeAreasPage() {
@@ -21,7 +21,7 @@ export default function PracticeAreasPage() {
           title={["AREAS OF", "EXPERTISE"]}
           intro={
             <p>
-              A full service law firm with leading expertise in various areas of law in Bangladesh — from the
+              Legal services for businesses and individuals across {practiceAreas.length} areas of law — from the
               boardroom to the courtroom.
             </p>
           }
@@ -57,24 +57,12 @@ export default function PracticeAreasPage() {
                   </h2>
                 </div>
                 <div className="practice__body" data-reveal>
-                  {a.summary ? (
-                    <p className="practice__lead">{a.summary}</p>
-                  ) : (
-                    <p className="practice__lead">
-                      <span className="ph-text">[One-line summary of this practice area]</span>
-                    </p>
-                  )}
-                  <p>
-                    <span className="ph-text">
-                      [Detailed description — what the firm does in this area, typical clients and matters]
-                    </span>
-                  </p>
+                  <p className="practice__lead">{a.summary}</p>
+                  <p>{a.description}</p>
                   <h3 className="label label--light">Services include</h3>
                   <ul className="practice__services">
-                    {[1, 2, 3].map((n) => (
-                      <li key={n}>
-                        <span className="ph-text">[Service {n}]</span>
-                      </li>
+                    {a.services.map((sv) => (
+                      <li key={sv}>{sv}</li>
                     ))}
                   </ul>
                   <a

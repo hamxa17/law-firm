@@ -21,6 +21,22 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the phone menu whenever the route changes.
+  useEffect(() => setOpen(false), [pathname]);
+
+  // While the phone menu is open: lock page scroll (html.menu-open) and close on Esc.
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.toggle("menu-open", open);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      html.classList.remove("menu-open");
+    };
+  }, [open]);
+
   const link = (l: { label: string; href: string }) => {
     const active = isActive(pathname, l.href);
     return (
@@ -33,7 +49,10 @@ export default function Header() {
   };
 
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
+    <header
+      className={`site-header ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}
+      data-lenis-prevent={open || undefined}
+    >
       <nav className="site-header__inner" aria-label="Main">
         <ul className="nav nav--left">{navLeft.map(link)}</ul>
         <HeaderLogo />

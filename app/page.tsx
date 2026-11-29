@@ -40,7 +40,7 @@ export default function Home() {
                 <br />
                 &amp; LAWYERS
               </h1>
-              <p className="hero__tagline">{firm.tagline}</p>
+              <p className="hero__tagline">{firm.heroTagline}</p>
 
               <div className="hero__intro">
                 <figure className="hero__fig">
@@ -65,7 +65,7 @@ export default function Home() {
           </div>
 
           <div className="hero__media">
-            <img src={images.hero} alt="Statue of Lady Justice holding the scales" />
+            <img src={images.hero} alt="Rows of books on library shelves" />
             <div className="hero__shade" />
             <p className="hero__word">THE COUNSEL</p>
             <address className="hero__address">
@@ -158,8 +158,8 @@ export default function Home() {
               </div>
               <div className="areas__aside" data-reveal>
                 <p>
-                  A full service law firm with leading expertise in various areas of law in Bangladesh — from the
-                  boardroom to the courtroom.
+                  A balanced mix of business-facing and individual-facing services — from the boardroom to the
+                  courtroom.
                 </p>
                 <Link className="link-arrow" href={routes.practice}>
                   All {practiceAreas.length} Areas <ArrowUpRight />

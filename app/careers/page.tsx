@@ -3,9 +3,8 @@ import Motion from "@/components/Motion";
 import PageHero from "@/components/PageHero";
 import Steps from "@/components/Steps";
 import CtaBand from "@/components/CtaBand";
-import { Ph } from "@/components/Placeholder";
 import { ArrowUpRight } from "@/components/Icons";
-import { careerPerks, hiringSteps, mailLink, openings, waLink } from "@/lib/site";
+import { careerPerks, careersIntro, contact, hiringSteps, mailLink, openings, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -21,13 +20,7 @@ export default function CareersPage() {
           crumb="Careers"
           eyebrow="Careers"
           title={["JOIN THE", "CHAMBERS"]}
-          intro={
-            <p>
-              <span className="ph-text">
-                [Short careers introduction — who the firm hires and what it looks for]
-              </span>
-            </p>
-          }
+          intro={<p>{careersIntro}</p>}
         />
 
         {/* Why join */}
@@ -43,12 +36,8 @@ export default function CareersPage() {
               {careerPerks.map((p) => (
                 <article className="value" key={p.n} data-reveal>
                   <span className="numeral numeral--light">{p.n}</span>
-                  <h3>
-                    <Ph value={p.title} />
-                  </h3>
-                  <p>
-                    <Ph value={p.body} />
-                  </p>
+                  <h3>{p.title}</h3>
+                  <p>{p.body}</p>
                 </article>
               ))}
             </div>
@@ -75,6 +64,13 @@ export default function CareersPage() {
                         {o.type} · {o.experience}
                       </p>
                       <p className="body body--dark">{o.summary}</p>
+                      {o.duties && (
+                        <ul className="opening__duties">
+                          {o.duties.map((d) => (
+                            <li key={d}>{d}</li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                     <a className="btn btn--outline-dark" href={mailLink(`Application — ${o.role}`)}>
                       Apply <ArrowUpRight />
@@ -104,6 +100,17 @@ export default function CareersPage() {
                   </a>
                 </div>
               </div>
+            )}
+
+            {openings.length > 0 && (
+              <p className="body body--dark openings__cv" data-reveal>
+                Submit your CV and cover letter to <a href={mailLink("Career enquiry — CV")}>{contact.email}</a>{" "}
+                or send it on{" "}
+                <a href={waLink("Hello Rajaul & Lawyers, I would like to apply for a position.")} target="_blank" rel="noreferrer">
+                  WhatsApp
+                </a>
+                .
+              </p>
             )}
           </div>
         </section>

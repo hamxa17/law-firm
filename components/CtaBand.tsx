@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { ArrowUpRight } from "./Icons";
-import { images, routes, waLink } from "@/lib/site";
+import { firm, images, routes, waLink } from "@/lib/site";
 
 /** "Let's discuss your matter" band with the Vanta fog (see lib/motion.ts step 13). */
 export default function CtaBand({
-  eyebrow = "Contact the Chambers",
+  eyebrow = firm.tagline,
   title = ["LET’S DISCUSS", "YOUR MATTER"],
   text = "Visit us at Green City Regency, Kakrail, call, or message us on WhatsApp.",
   showContactLink = true,

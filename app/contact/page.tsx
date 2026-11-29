@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Motion from "@/components/Motion";
 import PageHero from "@/components/PageHero";
-import { Ph, PhImage } from "@/components/Placeholder";
+import { PhImage } from "@/components/Placeholder";
 import { ArrowUpRight } from "@/components/Icons";
-import { contact, founder, mailLink, waLink } from "@/lib/site";
+import { contact, faqs, founder, mailLink, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -71,7 +71,12 @@ export default function ContactPage() {
               <span className="numeral numeral--light">05</span>
               <h2 className="label label--light">Office hours</h2>
               <p>
-                <Ph value={contact.hours} />
+                {contact.hours.map((h) => (
+                  <span key={h}>
+                    {h}
+                    <br />
+                  </span>
+                ))}
               </p>
             </article>
           </div>
@@ -124,6 +129,28 @@ export default function ContactPage() {
                 </span>
               </li>
             </ul>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="section section--cream">
+          <div className="container split">
+            <div>
+              <p className="eyebrow">Frequently Asked Questions</p>
+              <h2 className="display display--dark" data-split>
+                GOOD TO
+                <br />
+                KNOW
+              </h2>
+            </div>
+            <div className="faq" data-reveal>
+              {faqs.map((f) => (
+                <details className="faq__item" key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
       </main>

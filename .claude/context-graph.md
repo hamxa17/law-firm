@@ -1,6 +1,6 @@
 # Context graph — Rajaul & Lawyers website (`law-firm`)
 
-Map of the repo (branch `main`, remote `github.com/hamxa17/law-firm`). Base commit `a553d5a`; updated 2026-11-14 when the in-page sections became separate pages.
+Map of the repo (branch `main`, remote `github.com/hamxa17/law-firm`). Base commit `a553d5a`; updated 2026-11-14 when the in-page sections became separate pages, and 2026-11-30 when the client content pack filled most placeholders (real contacts, team and theme kept).
 Use this file instead of re-reading the whole folder. **Update it in the same change whenever files, routes, sections, content or motion hooks change.**
 
 ## 1. What this is
@@ -63,15 +63,15 @@ flowchart LR
 |---|---|
 | `app/layout.tsx` | Renders `Header`, `{children}`, `Footer` and `WhatsAppFloat`. Metadata `title.template = "%s · Rajaul & Lawyers"`. Icon is `/brand/mark.png`. |
 | `app/page.tsx` | Landing: Preloader, Motion, then Hero → marquee → `WhatWeDo id="about"` → Why → Areas `#practice` → Stats → How (`Steps`) → Team `#team` (4 `MemberCard`s) → `CtaBand id="contact"`. Its links now go to the routes. |
-| `app/about/page.tsx` | PageHero (with fact list: Established = placeholder) → Vision & Mission → `WhatWeDo` → "Our Standards" (`values`) → Our Story (placeholder history and image) → Founder feature (placeholder bio) → `CtaBand`. |
-| `app/practice-areas/page.tsx` | PageHero → cream **index** of all 15 (links `#slug`) → one `article.practice#slug` per area: number, title, summary (or placeholder), placeholder description and services, a "Discuss a matter" WhatsApp link with prefilled text → `CtaBand`. |
+| `app/about/page.tsx` | PageHero (fact list: Established 2016) → Vision & Mission → `WhatWeDo` → "Our Standards" (6 `values`, two rows) → Our Story (`ol.timeline` from `firm.history`, placeholder image) → Founder feature (placeholder bio) → `CtaBand`. |
+| `app/practice-areas/page.tsx` | PageHero → cream **index** of all 15 (links `#slug`) → one `article.practice#slug` per area: number, title, summary, description and services list, a "Discuss a matter" WhatsApp link with prefilled text → `CtaBand`. |
 | `app/lawyers/page.tsx` | PageHero → Founder feature → team grid: the 3 other known members, plus `TEAM_SIZE − team.length` (= 7) `MemberSlot` placeholders → `CtaBand`. |
-| `app/careers/page.tsx` | PageHero (placeholder intro) → "Life at the firm" (`careerPerks`, all placeholders) → Openings (`openings` is empty, so it shows an empty state with Email CV / WhatsApp) → "How we hire" (`Steps` with `hiringSteps`, 4 items) → `CtaBand` with custom copy. |
-| `app/contact/page.tsx` | PageHero → 5 contact cards (Visit / Call / WhatsApp / Email / Office hours = placeholder) → Find us (map placeholder plus a Google Maps link) → Direct lines (founder, plus a placeholder row). **No CtaBand**, so Vanta doesn't run here. |
-| `components/Header.tsx` | `is-scrolled` after 40px; `is-active` and `aria-current` come from `usePathname`; next/link everywhere. |
+| `app/careers/page.tsx` | PageHero (`careersIntro`) → "Life at the firm" (3 `careerPerks`) → Openings (3 `openings`, optional `duties` list, CV note to the real email/WhatsApp; empty state if the list is emptied) → "How we hire" (`Steps` with `hiringSteps`, 5 items) → `CtaBand` with custom copy. |
+| `app/contact/page.tsx` | PageHero → 5 contact cards (Visit / Call / WhatsApp / Email / Office hours from `contact.hours`) → Find us (map placeholder plus a Google Maps link) → Direct lines (founder, plus a placeholder row) → FAQ (`faqs`, `details.faq__item`). **No CtaBand**, so Vanta doesn't run here. |
+| `components/Header.tsx` | `is-scrolled` after 40px; `is-active` and `aria-current` come from `usePathname`; next/link everywhere. Phone menu (≤1100px) is a full-screen panel with numbered links; while open it sets `html.menu-open` (locks scroll, hides `.wa-float`) and `data-lenis-prevent`, and closes on Esc or route change. |
 | `components/Footer.tsx` | Extracted from the old page; route links; practice links go to `/practice-areas#slug`. |
 | `components/PageHero.tsx` | Props `crumb`, `eyebrow`, `title: string[]`, `intro?`, `aside?`. The title has `data-split`; the intro has `data-reveal`. |
-| `components/CtaBand.tsx` | Props `eyebrow`, `title[]`, `text`, `showContactLink`, `id`. Contains `.cta__vanta`. |
+| `components/CtaBand.tsx` | Props `eyebrow` (default `firm.tagline`), `title[]`, `text`, `showContactLink`, `id`. Contains `.cta__vanta`. |
 | `components/Placeholder.tsx` | `<Ph value>` renders `ph(...)` values as a dashed `.ph-text` note; `<PhImage label ratio initials tone>` is a hatched image stand-in. |
 | `components/Steps.tsx` | `<ol class="steps" style="--steps:N">`; the column count follows N. |
 | `components/MemberCard.tsx` | `MemberCard` (monogram portrait) and `MemberSlot` (placeholder slot). |
@@ -125,19 +125,20 @@ Under reduced motion the preloader is removed and nothing animates. **Renaming a
 | Export | What it holds |
 |---|---|
 | `ph(text)` / `isPh` / `Placeholder` | Placeholder marker for copy waiting on the client. Every pending item is grep-able as `ph(` here and `ph-text` in JSX. |
-| `images` | 8 Unsplash URLs. |
+| `images` | 8 Unsplash URLs. `hero` is the library-stacks photo (same as `ctaLibrary`); the content pack says no Lady Justice imagery. |
 | `routes`, `navLeft`, `navRight` | Routes and nav. |
-| `contact` | Phone, `phoneHref`, `whatsapp` base, email, `addressLines`, `map`, `hours` (placeholder). |
-| `firm` | Name, descriptor, tagline, intro, vision, mission, quote, reputation, `founded` (placeholder), `history` (placeholder). |
-| `values` | 3 "standards" for About. |
-| `practiceAreas: PracticeArea[]` | 15 × `{slug, title, summary?, featured?}`; 6 are featured with summaries. `featuredAreas` is derived from them (with `n`, `body`). |
+| `contact` | Phone, `phoneHref`, `whatsapp` base, email, `addressLines`, `map`, `hours` (3 lines). Real contact details — never replace with the content pack's fictional ones. |
+| `firm` | Name, descriptor, `heroTagline` ("Clarity in Law. Confidence in Action."), `tagline` (closing, used as CTA eyebrow), intro, vision, mission, quote, reputation, `founded` (2016), `history` (6 `{year, text}` milestones). |
+| `values` | 6 "standards" for About (Integrity … Accountability). |
+| `practiceAreas: PracticeArea[]` | 15 × `{slug, title, summary, description, services[], featured?}` from the content pack; 6 featured (Corporate, Banking, Taxation & VAT, Land & Property, Litigation, Family). `featuredAreas` is derived from them (with `n`, `body`). |
 | `competencies` | 3. |
-| `steps` | Home process, 5 steps. |
+| `steps` | Home process, 5 steps (Understand → Assess → Strategize → Act → Support). |
 | `TEAM_SIZE = 11`, `team: Member[]` | Only 4 members are listed (`founder` flag on Md. Rajaul Islam); `founderBio` is a placeholder. |
-| `stats` | Derived from the counts above, except "06 Advocates at the Bar", which is hard-coded. |
-| `openings` | Empty list. |
-| `careerPerks` | Placeholders. |
-| `hiringSteps` | 4 steps. |
+| `stats` | Derived from the counts above, except "07 Advocates at the Bar", which is hard-coded. |
+| `careersIntro`, `openings` | Intro line; 3 roles (Associate Advocate, Legal Research Associate, Legal Intern). |
+| `careerPerks` | Meaningful Work, Professional Growth, Collaborative Environment. |
+| `hiringSteps` | 5 steps (Application → Review → Interview → Assessment → Offer). |
+| `faqs` | 5 `{q, a}` for the Contact page. |
 
 Contact facts: +880 1917-506510 (also WhatsApp) · advrajaul@outlook.com · Green City Regency, 2nd Floor, 26-27 Kakrail, Dhaka-1000.
 
@@ -168,6 +169,7 @@ Contact facts: +880 1917-506510 (also WhatsApp) · advrajaul@outlook.com · Gree
    - `.split`, `.prose`, `.value-grid`, `.feature*`
    - `.index-list`, `.practice*`, `.team-grid`, `.member--slot`
    - `.openings`, `.empty-state`, `.contact-grid`, `.contact-card`, `.directory`
+   - content-pack additions: `.timeline`, `.opening__duties`, `.openings__cv`, `.faq*`, 6-item `.value-grid` rows
    - its own 1100 / 860 media queries
 7. responsive (1100px, 860px)
 8. MOTION states (`.motion-ready`, preloader, curtains, button sweep, Vanta)
@@ -175,16 +177,14 @@ Contact facts: +880 1917-506510 (also WhatsApp) · advrajaul@outlook.com · Gree
 ## 7. Known gaps
 
 - **Layout bugs (shared header and footer, so they appear on every page)**:
-  - **375px**: the page is about 445px wide; the header lockup doesn't shrink and the Menu button sits off-screen, so phone navigation can't be opened.
-  - **768px**: the page is about 895px wide; the footer wordmark chars (plus the landing hero and CTA images) overflow.
+  - ~~375px / 768px overflow~~ fixed 2026-11-30: the footer wordmark was wider than the screen, which stretched the page and pushed the Menu button off-screen. `.footer__word` is now `8.4vw` at ≤860px.
   - **Desktop**: the floating WhatsApp button covers the footer credit.
   - The new page content itself adds no overflow (checked at 1440, 768 and 375).
 - **Content placeholders** (grep `ph(` and `ph-text`):
-  - year founded, firm history, founder bio
-  - 11 practice-area summaries and all 15 descriptions and service lists
+  - founder bio
   - 7 team members, all portraits
-  - careers intro and perks
-  - office hours, map pin and directions, other lawyers' direct lines
+  - map pin and directions, other lawyers' direct lines
+  - testimonials: not added (the content pack's drafts are fictional)
 - **Media**:
   - Unsplash stand-ins as raw `<img>`.
   - Only the monogram mask exists; there are no full logo files.
@@ -192,4 +192,4 @@ Contact facts: +880 1917-506510 (also WhatsApp) · advrajaul@outlook.com · Gree
 - **Missing**:
   - custom 404, sitemap, robots, OG image
   - lint setup
-  - the "06 Advocates at the Bar" stat isn't derived from data
+  - the "07 Advocates at the Bar" stat isn't derived from data

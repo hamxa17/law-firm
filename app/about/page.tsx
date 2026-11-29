@@ -27,9 +27,7 @@ export default function AboutPage() {
             <dl className="fact-list">
               <div>
                 <dt>Established</dt>
-                <dd>
-                  <Ph value={firm.founded} />
-                </dd>
+                <dd>{firm.founded}</dd>
               </div>
               <div>
                 <dt>Chambers</dt>
@@ -105,9 +103,14 @@ export default function AboutPage() {
               </h2>
             </div>
             <div className="prose prose--dark" data-reveal>
-              <p>
-                <Ph value={firm.history} />
-              </p>
+              <ol className="timeline">
+                {firm.history.map((h) => (
+                  <li key={h.year}>
+                    <span className="timeline__year">{h.year}</span>
+                    <p>{h.text}</p>
+                  </li>
+                ))}
+              </ol>
               <PhImage label="The chambers at Green City Regency, Kakrail" ratio="16 / 9" />
             </div>
           </div>
