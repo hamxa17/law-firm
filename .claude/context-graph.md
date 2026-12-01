@@ -1,6 +1,6 @@
 # Context graph — Rajaul & Lawyers website (`law-firm`)
 
-Map of the repo (branch `main`, remote `github.com/hamxa17/law-firm`). Base commit `a553d5a`; updated 2026-11-14 when the in-page sections became separate pages, 2026-11-30 when the client content pack filled most placeholders (real contacts, team and theme kept), and 2026-12-01 when the Markdown blog, member portraits and the contact map embed were added.
+Map of the repo (branch `main`, remote `github.com/hamxa17/law-firm`). Base commit `a553d5a`; updated 2026-11-14 when the in-page sections became separate pages, 2026-11-30 when the client content pack filled most placeholders (real contacts, team and theme kept), 2026-12-01 when the Markdown blog, member portraits and the contact map embed were added, and 2026-12-02 for the phone pass (solid header, phone CSS block).
 Use this file instead of re-reading the whole folder. **Update it in the same change whenever files, routes, sections, content or motion hooks change.**
 
 ## 1. What this is
@@ -70,7 +70,7 @@ flowchart LR
 
 | File | Role / key facts |
 |---|---|
-| `app/layout.tsx` | Renders `Header`, `{children}`, `Footer` and `WhatsAppFloat`. Metadata `title.template = "%s · Rajaul & Lawyers"`. Icon is `/brand/mark.png`. |
+| `app/layout.tsx` | Renders `Header`, `{children}`, `Footer` and `WhatsAppFloat`. Metadata `title.template = "%s · Rajaul & Lawyers"`. Icon is `/brand/mark.png`. `viewport` export: device width, `themeColor` `#031a2e` (phone toolbar matches the header). |
 | `app/page.tsx` | Landing: Preloader, Motion, then Hero → marquee → `WhatWeDo id="about"` → Why → Areas `#practice` → Stats → How (`Steps`) → Team `#team` (4 `MemberCard`s) → `CtaBand id="contact"`. Its links now go to the routes. |
 | `app/about/page.tsx` | PageHero (fact list: Established 2016) → Vision & Mission → `WhatWeDo` → "Our Standards" (6 `values`, two rows) → Our Story (`ol.timeline` from `firm.history`, placeholder image) → Founder feature (placeholder bio) → `CtaBand`. |
 | `app/practice-areas/page.tsx` | PageHero → cream **index** of all 15 (links `#slug`) → one `article.practice#slug` per area: number, title, summary, description and services list, a "Discuss a matter" WhatsApp link with prefilled text → `CtaBand`. |
@@ -79,7 +79,7 @@ flowchart LR
 | `app/contact/page.tsx` | PageHero → 5 contact cards (Visit / Call / WhatsApp / Email / Office hours from `contact.hours`) → Find us (`figure.map-frame` Google Maps iframe from `mapEmbed`, pinned on Green City Regency, plus the place link) → Direct lines (founder, plus a placeholder row) → FAQ (`faqs`, `details.faq__item`). **No CtaBand**, so Vanta doesn't run here. |
 | `app/blog/page.tsx` | PageHero (fact list: article count, areas, latest date) → newest post as `PostCard feature` → "More articles" `.post-grid` → `CtaBand` with custom copy. Empty state when there are no posts. |
 | `app/blog/[slug]/page.tsx` | `generateStaticParams` + `generateMetadata` (OG article). PageHero `variant="article"` with `trail` Blog → cover (`.post__cover.reveal-img`) → `.post__grid`: Markdown HTML in `.post__body` (demo note if `demo`, disclaimer) and sticky `.post__aside` (author, Downloads `.attachments`, practice-area link, WhatsApp) → "Keep reading" (same-area first, max 3) → `CtaBand`. |
-| `components/Header.tsx` | `is-scrolled` after 40px; `is-active` and `aria-current` come from `usePathname`; next/link everywhere. Phone menu (≤1100px) is a full-screen panel with numbered links; while open it sets `html.menu-open` (locks scroll, hides `.wa-float`) and `data-lenis-prevent`, and closes on Esc or route change. |
+| `components/Header.tsx` | Solid `--navy-deep` bar at all times; `is-scrolled` after 40px only shrinks it (90→72px desktop, 72→64px ≤860) and adds a shadow; `is-active` and `aria-current` come from `usePathname`; next/link everywhere. Phone menu (≤1100px) is a full-screen panel with numbered links; while open it sets `html.menu-open` (locks scroll, hides `.wa-float`) and `data-lenis-prevent`, and closes on Esc or route change. |
 | `components/Footer.tsx` | Extracted from the old page; route links; practice links go to `/practice-areas#slug`. |
 | `components/PageHero.tsx` | Props `crumb`, `trail?` (parent crumbs), `variant?: "article"` (smaller title), `eyebrow`, `title: string[]`, `intro?`, `aside?`. The title has `data-split`; the intro has `data-reveal`. |
 | `components/CtaBand.tsx` | Props `eyebrow` (default `firm.tagline`), `title[]`, `text`, `showContactLink`, `id`. Contains `.cta__vanta`. |
@@ -88,7 +88,8 @@ flowchart LR
 | `components/MemberCard.tsx` | `MemberCard`: `Portrait` + name, role, quals. (`MemberSlot` was removed.) |
 | `components/Portrait.tsx` | `.portrait.reveal-img` with `member.photo` or `PORTRAIT_PLACEHOLDER` (neutral silhouette, "Photo to be supplied" caption). Used by MemberCard and both founder features (About, Lawyers). |
 | `components/PostCard.tsx` | Blog card (`data-reveal`, cover in `.reveal-img`); `feature` prop = wide lead card. |
-| `components/WhatWeDo.tsx`, `WhatsAppFloat.tsx`, `Brand.tsx`, `Icons.tsx`, `Preloader.tsx`, `Motion.tsx` | As named. `HeaderLogo` uses next/link. |
+| `components/WhatsAppFloat.tsx` | Pill with `.wa-float__label` text + icon; at ≤520px the label is visually hidden and it becomes a 54px icon circle (still has `aria-label`). |
+| `components/WhatWeDo.tsx`, `Brand.tsx`, `Icons.tsx`, `Preloader.tsx`, `Motion.tsx` | As named. `HeaderLogo` uses next/link. |
 | `lib/site.ts` | **Single source of content** (§5). |
 | `lib/motion.ts` | **All animation** (§4). |
 | `lib/blog.ts` | **Server-only blog loader** (§5b). |
@@ -122,7 +123,7 @@ flowchart LR
 | Hook | Behaviour |
 |---|---|
 | `.preloader*` (home only) | 1. Logo flies into the header (FLIP); Lenis stays locked until it finishes. |
-| `.hero` present → hero timeline; absent → page intro | 2. Home: title, word chars, image curtain and parallax. Inner pages: start Lenis, fade in `.nav li`, `.page-hero .crumbs/.eyebrow` and `.wa-float`. |
+| `.hero` present → hero timeline; absent → page intro | 2. Home: title, word chars (`.hero__word` is split `words,chars` so it wraps only at the space on phones), image curtain and parallax. Inner pages: start Lenis, fade in `.nav li`, `.page-hero .crumbs/.eyebrow` and `.wa-float`. |
 | `.site-header` → `.is-hidden` | 3. Hides on scroll down past 420px and returns on scroll up. |
 | `.marquee__track` | 4. Velocity-driven marquee (home only). |
 | `[data-split]` | 5. Line-mask reveal; this is how inner-page titles animate. |
@@ -200,15 +201,16 @@ Contact facts: +880 1917-506510 (also WhatsApp) · advrajaul@outlook.com · Gree
    - its own 1100 / 860 media queries
    - **BLOG + contact map** block: `.section--paper`, `.link-arrow--dark`, `.page-hero--article`, `.post-card*`, `.post-grid`, `.post*` (cover, grid, body typography, aside, disclaimer), `.attachments*`, `.map-frame*`; its own 1100 / 860 / 520 queries
    - `.portrait` (shared portrait frame) sits in the landing "team" block
-7. responsive (1100px, 860px)
+7. responsive (1100px, 860px), then the **phones** block (≤860 / ≤520 / ≤400): 72px header and 44px menu button, wrapping `.hero__word`, compact `.area` cards, 16:9 `.comp__img`, smaller `.display` / `.page-hero__title`, full-width buttons in `.btn-row`, 300px founder portrait, bigger footer link hit areas, `.footer__bottom` padding so the WhatsApp button never covers the credits, icon-only `.wa-float`; ≤400 shrinks the header logo (the mark's inline size needs `!important`) so the menu button stays on-screen at 320px
 8. MOTION states (`.motion-ready`, preloader, curtains, button sweep, Vanta)
 
 ## 7. Known gaps
 
 - **Layout bugs (shared header and footer, so they appear on every page)**:
   - ~~375px / 768px overflow~~ fixed 2026-11-30: the footer wordmark was wider than the screen, which stretched the page and pushed the Menu button off-screen. `.footer__word` is now `8.4vw` at ≤860px.
-  - **Desktop**: the floating WhatsApp button covers the footer credit.
-  - The new page content itself adds no overflow (checked at 1440, 768 and 375).
+  - ~~320px: Menu button half off-screen, "STANDARDS" heading wider than the screen~~ fixed 2026-12-02 (phones block).
+  - **Desktop**: the floating WhatsApp button covers the footer credit (fixed on ≤860 only).
+  - All 8 routes audited 2026-12-02 at 320, 375, 768 and 1440: no horizontal overflow, no clipped text.
 - **Content placeholders** (grep `ph(` and `ph-text`):
   - founder bio
   - all 4 portraits (placeholder silhouette until `team[].photo` is set); the other 7 members aren't listed at all

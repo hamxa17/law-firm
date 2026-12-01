@@ -35,6 +35,8 @@
 }
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 body {
   margin: 0;
@@ -197,17 +199,17 @@ ol {
 }
 
 /* ── header ── */
+/* Solid bar at all times; it only gets shorter (and a shadow) once the page scrolls. */
 .site-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  transition: background 0.35s, border-color 0.35s, backdrop-filter 0.35s;
-  border-bottom: 1px solid transparent;
+  background: var(--navy-deep);
+  border-bottom: 1px solid var(--line-dark);
+  transition: box-shadow 0.35s;
 }
 .site-header.is-scrolled {
-  background: rgba(6, 12, 20, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom-color: var(--line-dark);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
 }
 .site-header__inner {
   max-width: 1268px;
@@ -293,6 +295,7 @@ ol {
 .header-logo__sub {
   font: 600 9.5px var(--f-sans);
   letter-spacing: 0.24em;
+  white-space: nowrap;
   text-transform: uppercase;
   color: rgba(245, 239, 230, 0.62);
 }
@@ -2030,6 +2033,202 @@ ol {
   }
 }
 
+/* ── phones (≤860 / ≤520 / ≤400) ── */
+@media (max-width: 860px) {
+  .site-header__inner {
+    height: 72px;
+  }
+  .site-header.is-scrolled .site-header__inner {
+    height: 64px;
+  }
+  /* 44px tap target for the menu button */
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+    padding: 0 10px;
+    align-content: center;
+  }
+  .mobile-menu a {
+    font-size: 26px;
+  }
+  .hero__media {
+    min-height: 440px;
+  }
+  .hero__word {
+    top: 32px;
+    right: var(--pad);
+    font-size: clamp(56px, 17vw, 120px);
+    line-height: 0.95;
+    white-space: normal;
+  }
+  .comp__img {
+    aspect-ratio: 16 / 9;
+  }
+  .area {
+    min-height: 0;
+    padding: 32px 24px 28px;
+  }
+  .area h3 {
+    margin: 22px 0 14px;
+    font-size: 25px;
+  }
+  .area__explore {
+    padding-top: 26px;
+  }
+  .stat__n {
+    font-size: 60px;
+  }
+  .stat__label {
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+  }
+  .member__role {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+  .why__quote {
+    font-size: 25px;
+  }
+  /* larger hit areas for small text links */
+  .crumbs a {
+    padding: 10px 0;
+    margin: -10px 0;
+  }
+  .link-arrow {
+    padding: 8px 0;
+  }
+  .footer {
+    padding-top: 72px;
+  }
+  .footer__cols {
+    padding: 56px 0 48px;
+  }
+  .footer__cols a {
+    padding: 5px 0;
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+  }
+  .footer__cols .footer__u {
+    margin-top: 8px;
+    padding: 12px 0 4px;
+  }
+  /* room under the credits so the floating WhatsApp button never covers them */
+  .footer__bottom {
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 96px;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+  }
+  .wa-float {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .display {
+    font-size: clamp(38px, 11.5vw, 56px);
+  }
+  .page-hero__title {
+    font-size: clamp(40px, 12.5vw, 60px);
+  }
+  .page-hero--article .page-hero__title {
+    font-size: clamp(30px, 8.6vw, 40px);
+  }
+  .section {
+    padding: 72px 0;
+  }
+  .hero__panel {
+    padding-top: 128px;
+  }
+  .hero__title {
+    font-size: clamp(44px, 13.5vw, 56px);
+    line-height: 1.2;
+  }
+  .hero__intro {
+    grid-template-columns: 84px 1fr;
+    gap: 18px;
+  }
+  .hero__fig img {
+    width: 84px;
+    height: 84px;
+  }
+  .hero__media {
+    min-height: 380px;
+  }
+  .btn-row .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .feature {
+    gap: 36px;
+  }
+  .feature > .portrait {
+    max-width: 300px;
+  }
+  /* WhatsApp button: icon-only circle so it covers less of the page */
+  .wa-float {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    justify-content: center;
+  }
+  .wa-float__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .wa-float svg {
+    width: 22px;
+    height: 22px;
+  }
+  .post-card--feature .post-card__excerpt {
+    font-size: 19px;
+  }
+  .post-card__title {
+    font-size: 22px;
+  }
+  .faq__item summary {
+    font-size: 19px;
+  }
+  .opening h3 {
+    font-size: 23px;
+  }
+  .practice__lead {
+    font-size: 21px;
+  }
+}
+@media (max-width: 400px) {
+  /* keep the logo and menu button on one line on small phones */
+  .site-header .mark {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .header-logo {
+    gap: 8px;
+  }
+  .header-logo__name {
+    font-size: 18px;
+  }
+  .header-logo__sub {
+    font-size: 7.5px;
+    letter-spacing: 0.18em;
+  }
+  .stats__grid {
+    padding-left: var(--pad);
+  }
+  .stat__n {
+    font-size: 52px;
+  }
+  .stat__star {
+    left: -22px;
+  }
+}
+
 /* ─────────────────────────────────────────────────────────
    MOTION (lib/motion.ts)
    ───────────────────────────────────────────────────────── */
@@ -2091,7 +2290,7 @@ html.lenis body {
 
 /* Header hides while reading down, returns on scroll up */
 .site-header {
-  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), background 0.35s, border-color 0.35s;
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.35s;
 }
 .site-header.is-hidden:not(.is-open) {
   transform: translateY(-100%);

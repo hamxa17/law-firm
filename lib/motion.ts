@@ -138,7 +138,8 @@ function build(lenis: Lenis, preloader: HTMLElement | null, cleanups: Cleanup[])
       .from(".wa-float", { autoAlpha: 0, scale: 0.8, duration: 0.8, ease: "back.out(2)" }, 0.6);
   } else {
   const heroTitle = SplitText.create(".hero__title", { type: "lines", mask: "lines", linesClass: "line" });
-  const heroWord = SplitText.create(".hero__word", { type: "chars", mask: "chars", charsClass: "char" });
+  // Words too, so the phone layout (where it wraps) only breaks between words.
+  const heroWord = SplitText.create(".hero__word", { type: "words,chars", mask: "chars", charsClass: "char" });
 
   intro
     .addLabel("hero", preloader ? "fly+=0.45" : 0)

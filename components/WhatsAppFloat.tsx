@@ -11,7 +11,7 @@ export default function WhatsAppFloat() {
       rel="noreferrer"
       aria-label="Chat with Rajaul & Lawyers on WhatsApp (opens in a new tab)"
     >
-      WhatsApp <WhatsAppIcon />
+      <span className="wa-float__label">WhatsApp</span> <WhatsAppIcon />
     </a>
   );
 }

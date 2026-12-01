@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource/bodoni-moda/400.css";
 import "@fontsource/bodoni-moda/500.css";
 import "@fontsource/cormorant-garamond/400.css";
@@ -20,6 +20,13 @@ export const metadata: Metadata = {
   description:
     "Full service law firm in Dhaka, Bangladesh. Corporate, property, taxation and VAT, litigation and consultancy — your legal partner for every step.",
   icons: { icon: "/brand/mark.png" },
+};
+
+/** Phone browsers tint their toolbar to match the solid navy header. */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#031a2e",
 };
 
 /**
