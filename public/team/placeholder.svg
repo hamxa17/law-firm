@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12497d"/>
+      <stop offset="1" stop-color="#031a2e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.34" r="0.55">
+      <stop offset="0" stop-color="#f0dab8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#f0dab8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fig" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="500">
+      <stop offset="0" stop-color="#375e7d"/>
+      <stop offset="1" stop-color="#1a3a57"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <rect width="400" height="500" fill="url(#glow)"/>
+  <!-- neutral head-and-shoulders silhouette -->
+  <g fill="url(#fig)">
+    <ellipse cx="200" cy="196" rx="66" ry="78"/>
+    <path d="M176 262h48v34h-48z"/>
+    <path d="M40 500c0-104 62-176 160-176s160 72 160 176z"/>
+  </g>
+  <path d="M200 324l-26 6 26 74 26-74z" fill="#f0dab8" fill-opacity="0.12"/>
+</svg>

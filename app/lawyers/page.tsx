@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import Motion from "@/components/Motion";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
-import MemberCard, { MemberSlot } from "@/components/MemberCard";
-import { Ph, PhImage } from "@/components/Placeholder";
+import MemberCard from "@/components/MemberCard";
+import Portrait from "@/components/Portrait";
+import { Ph } from "@/components/Placeholder";
 import { ArrowUpRight } from "@/components/Icons";
 import { contact, founder, founderBio, mailLink, team, TEAM_SIZE, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Lawyers",
-  description: `Meet the ${TEAM_SIZE} advocates and tax & company law advisers of Rajaul & Lawyers.`,
+  description: "Meet the advocates and tax & company law advisers of Rajaul & Lawyers, Dhaka.",
 };
 
 export default function LawyersPage() {
   const others = team.filter((m) => !m.founder);
-  const missing = Math.max(0, TEAM_SIZE - team.length);
 
   return (
     <>
@@ -30,7 +30,7 @@ export default function LawyersPage() {
         {/* Founder */}
         <section className="section section--ink">
           <div className="container feature">
-            <PhImage label={`Portrait — ${founder.name}`} initials={founder.initials} tone="dark" />
+            <Portrait member={founder} className="feature__portrait" />
             <div>
               <p className="eyebrow eyebrow--light">Founder &amp; Head of Chambers</p>
               <h2 className="display feature__name" data-split>
@@ -69,15 +69,11 @@ export default function LawyersPage() {
               THE TEAM
             </h2>
             <p className="body body--dark team-note">
-              {team.length} of {TEAM_SIZE} profiles listed.{" "}
-              {missing > 0 && <span className="ph-text">[{missing} profiles awaiting details and photos]</span>}
+              Advocates and tax &amp; VAT advisers working alongside {founder.name}.
             </p>
             <div className="team-grid">
               {others.map((m) => (
                 <MemberCard key={m.name} member={m} />
-              ))}
-              {Array.from({ length: missing }, (_, i) => (
-                <MemberSlot key={i} index={team.length + i + 1} />
               ))}
             </div>
           </div>

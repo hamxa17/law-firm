@@ -230,7 +230,7 @@ export default function Home() {
                 {TEAM_SIZE} advocates and tax &amp; company law advisers, led by Md. Rajaul Islam.
               </p>
               <Link className="btn btn--outline-dark" data-magnetic href={routes.lawyers}>
-                Meet All {TEAM_SIZE} <ArrowUpRight />
+                Meet the Team <ArrowUpRight />
               </Link>
             </div>
             {team.map((m) => (

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t">
+  <title id="t">The five stages of land due diligence: chain of title, record of rights, mutation and tax, encumbrances, inspect and survey</title>
+  <rect width="1200" height="420" fill="#05253f"/>
+  <g stroke="#f0dab8" stroke-opacity="0.08">
+    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200M0 360H1200"/>
+  </g>
+  <text x="80" y="78" fill="#f0dab8" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="3.5">BEFORE YOU SIGN · FIVE CHECKS</text>
+  <line x1="140" y1="200" x2="1060" y2="200" stroke="#f0dab8" stroke-opacity="0.45" stroke-width="2"/>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <g transform="translate(140 200)">
+      <circle r="40" fill="#0b3760" stroke="#f0dab8" stroke-width="2"/>
+      <text y="12" fill="#f5efe6" font-size="32" font-style="italic">1</text>
+      <text y="92" fill="#f5efe6" font-size="24">Chain of title</text>
+      <text y="124" fill="#f5efe6" fill-opacity="0.6" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15">Every deed, no gaps</text>
+    </g>
+    <g transform="translate(370 200)">
+      <circle r="40" fill="#0b3760" stroke="#f0dab8" stroke-width="2"/>
+      <text y="12" fill="#f5efe6" font-size="32" font-style="italic">2</text>
+      <text y="92" fill="#f5efe6" font-size="24">Record of rights</text>
+      <text y="124" fill="#f5efe6" fill-opacity="0.6" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15">Khatians agree</text>
+    </g>
+    <g transform="translate(600 200)">
+      <circle r="40" fill="#0b3760" stroke="#f0dab8" stroke-width="2"/>
+      <text y="12" fill="#f5efe6" font-size="32" font-style="italic">3</text>
+      <text y="92" fill="#f5efe6" font-size="24">Mutation &amp; tax</text>
+      <text y="124" fill="#f5efe6" fill-opacity="0.6" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15">Namjari, khajna paid</text>
+    </g>
+    <g transform="translate(830 200)">
+      <circle r="40" fill="#0b3760" stroke="#f0dab8" stroke-width="2"/>
+      <text y="12" fill="#f5efe6" font-size="32" font-style="italic">4</text>
+      <text y="92" fill="#f5efe6" font-size="24">Encumbrances</text>
+      <text y="124" fill="#f5efe6" fill-opacity="0.6" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15">No suits or charges</text>
+    </g>
+    <g transform="translate(1060 200)">
+      <circle r="40" fill="#f0dab8"/>
+      <text y="12" fill="#05253f" font-size="32" font-style="italic">5</text>
+      <text y="92" fill="#f5efe6" font-size="24">Inspect &amp; survey</text>
+      <text y="124" fill="#f5efe6" fill-opacity="0.6" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15">Boundaries, possession</text>
+    </g>
+  </g>
+</svg>

@@ -33,6 +33,8 @@ npm run dev
 
 ## Where things are
 
+- `content/blog/` — blog articles in Markdown, with their files in `public/blog/<slug>/`. How to add one: `content/blog/README.md`
+- `public/team/` — lawyer portraits (set `photo` on each member in `lib/site.ts`; until then a placeholder silhouette is shown)
 - `lib/site.ts` — all copy, team, practice areas, contact details and image URLs (swap the Unsplash links for your own files in `public/images/` here)
 - `app/page.tsx` — the home page sections
 - `lib/motion.ts` — every animation

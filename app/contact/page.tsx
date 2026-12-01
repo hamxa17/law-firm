@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Motion from "@/components/Motion";
 import PageHero from "@/components/PageHero";
-import { PhImage } from "@/components/Placeholder";
 import { ArrowUpRight } from "@/components/Icons";
-import { contact, faqs, founder, mailLink, waLink } from "@/lib/site";
+import { contact, faqs, founder, mailLink, mapEmbed, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -99,7 +98,19 @@ export default function ContactPage() {
                 Open in Google Maps <ArrowUpRight />
               </a>
             </div>
-            <PhImage label="Map embed — exact pin for Green City Regency" ratio="4 / 3" />
+            <figure className="map-frame reveal-img" data-lenis-prevent>
+              <iframe
+                src={mapEmbed}
+                title="Map: Green City Regency, 26-27 Kakrail, Dhaka"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <figcaption>
+                <i className="map-frame__pin" aria-hidden />
+                Green City Regency · 2nd Floor
+              </figcaption>
+            </figure>
           </div>
         </section>
 

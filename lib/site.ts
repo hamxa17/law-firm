@@ -32,6 +32,7 @@ export const routes = {
   practice: "/practice-areas",
   lawyers: "/lawyers",
   careers: "/careers",
+  blog: "/blog",
   contact: "/contact",
 } as const;
 
@@ -42,6 +43,7 @@ export const navLeft = [
 ];
 export const navRight = [
   { label: "Lawyers", href: routes.lawyers },
+  { label: "Blog", href: routes.blog },
   { label: "Careers", href: routes.careers },
   { label: "Contact Us", href: routes.contact },
 ];
@@ -56,9 +58,14 @@ export const contact = {
   whatsapp: `https://wa.me/${WHATSAPP_NUMBER}`,
   email: "advrajaul@outlook.com",
   addressLines: ["Green City Regency, 2nd Floor", "26-27 Kakrail", "Dhaka-1000, Bangladesh"],
-  map: "https://maps.google.com/?q=Green+City+Regency+Kakrail+Dhaka",
+  /** Google Maps place for Green City Regency, 26 Kakrail C/A (place id + pin checked on Google Maps, Dec 2026). */
+  map: "https://www.google.com/maps/search/?api=1&query=Green+City+Regency%2C+26+Kakrail%2C+Dhaka&query_place_id=ChIJwYVm2vS4VTcRPgQtDP9tUhE",
+  geo: { lat: 23.738059, lng: 90.4098305 },
   hours: ["Sunday–Thursday, 10:00 AM–6:00 PM", "Friday: Closed", "Saturday: By appointment"],
 };
+
+/** Keyless Google Maps embed with the pin on the building (Contact page). */
+export const mapEmbed = `https://maps.google.com/maps?q=${contact.geo.lat},${contact.geo.lng}&z=17&hl=en&output=embed`;
 
 /** WhatsApp click-to-chat link with a prefilled message. */
 export const waLink = (message = "Hello Rajaul & Lawyers, I would like to discuss a legal matter.") =>
@@ -299,6 +306,8 @@ export type Member = {
   role: string;
   quals: string;
   founder?: boolean;
+  /** Portrait in /public/team, e.g. "/team/rajaul-islam.jpg" (4:5). Falls back to the placeholder. */
+  photo?: string;
 };
 
 export const team: Member[] = [
@@ -332,6 +341,8 @@ export const team: Member[] = [
 ];
 
 export const founder = team.find((m) => m.founder)!;
+
+export const PORTRAIT_PLACEHOLDER = "/team/placeholder.svg";
 
 export const founderBio = ph("Founder biography — career, courts of practice, areas of focus (2–3 paragraphs)");
 

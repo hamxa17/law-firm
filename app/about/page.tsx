@@ -5,6 +5,7 @@ import PageHero from "@/components/PageHero";
 import WhatWeDo from "@/components/WhatWeDo";
 import CtaBand from "@/components/CtaBand";
 import { Ph, PhImage } from "@/components/Placeholder";
+import Portrait from "@/components/Portrait";
 import { ArrowUpRight } from "@/components/Icons";
 import { contact, firm, founder, founderBio, mailLink, routes, values, waLink } from "@/lib/site";
 
@@ -119,7 +120,7 @@ export default function AboutPage() {
         {/* Founder */}
         <section className="section section--ink">
           <div className="container feature">
-            <PhImage label={`Portrait — ${founder.name}`} initials={founder.initials} tone="dark" />
+            <Portrait member={founder} className="feature__portrait" />
             <div>
               <p className="eyebrow eyebrow--light">Founder</p>
               <h2 className="display feature__name" data-split>
